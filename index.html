@@ -37,32 +37,6 @@ button:focus-visible,input:focus-visible,a:focus-visible{
 }
 
 /* ---------- Gate ---------- */
-#gate{
-  position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
-  background:var(--bg);padding:24px;transition:opacity .28s var(--ease),transform .28s var(--ease);
-}
-#gate.hidden{opacity:0;transform:scale(.98);pointer-events:none}
-.gate-card{
-  width:100%;max-width:380px;background:var(--surface);border:1px solid var(--line);
-  border-radius:18px;padding:30px 24px;box-shadow:var(--shadow);text-align:center;
-  animation:gateIn .25s var(--ease) both;
-}
-@keyframes gateIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-.gate-card h1{font-size:20px;margin:0 0 6px;letter-spacing:-.01em}
-.gate-card p{margin:0 0 20px;color:var(--muted);font-size:13.5px}
-.gate-card input{
-  width:100%;min-height:48px;padding:14px 16px;font-size:16px;border-radius:12px;border:1px solid var(--line);
-  background:var(--surface-2);color:var(--text);margin-bottom:12px;outline:none;
-  transition:border-color .15s,box-shadow .15s;
-}
-.gate-card input:focus{border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 18%,transparent)}
-.gate-card button{
-  width:100%;min-height:48px;padding:14px;font-size:16px;font-weight:600;border:none;border-radius:12px;
-  background:var(--red);color:#fff;cursor:pointer;transition:transform .15s var(--ease),filter .15s;
-}
-.gate-card button:hover{filter:brightness(1.06)}
-.gate-card button:active{transform:scale(.97)}
-.gate-err{color:var(--red);font-size:13px;min-height:18px;margin-top:8px}
 
 /* ---------- Header ---------- */
 header{padding:20px 0 6px}
@@ -262,16 +236,6 @@ footer strong{color:var(--text)}
 </head>
 <body>
 
-<div id="gate">
-  <div class="gate-card">
-    <h1>Huawei CIKS</h1>
-    <p>Masukkan kata sandi tim untuk membuka</p>
-    <input id="pw" type="password" autocomplete="off" inputmode="text" placeholder="Kata sandi" aria-label="Kata sandi">
-    <button id="unlock">Buka</button>
-    <div class="gate-err" id="gateErr"></div>
-  </div>
-</div>
-
 <div class="wrap">
   <header>
     <div class="top">
@@ -378,13 +342,12 @@ footer strong{color:var(--text)}
   </section>
 
   <footer>
-    <strong>Huawei CIKS</strong> — Data dari brief internal, gerbang tampilan saja.
+    <strong>Huawei CIKS</strong> — Data dari brief internal.
   </footer>
 </div>
 
 <script>
 const DATA = {"periode":"1-31 Desember 2026","models":[{"k":"Smartphone","m":"Huawei Mate X7 16GB+512GB","srp":23999000,"cb":3000000,"f":20999000,"cc":true,"g":"","r":"Cashback khusus CC Regular dan CC Installment, Split Payment min.2 Juta"},{"k":"Smartphone","m":"Huawei Pura 90s Pro Max 12GB+512GB","srp":18999000,"cb":3000000,"f":15999000,"cc":true,"g":"1-Year Huawei Care+","r":"Cashback khusus CC Regular dan CC Installment, Split Payment min.2 Juta"},{"k":"Smartphone","m":"Huawei Pura 90s Pro 12GB+512GB","srp":13999000,"cb":2000000,"f":11999000,"cc":true,"g":"1-Year Huawei Care+","r":"Cashback khusus CC Regular dan CC Installment, Split Payment min.2 Juta"},{"k":"Smartphone","m":"Huawei Pura 90s Pro 12GB+256GB","srp":11999000,"cb":2000000,"f":9999000,"cc":true,"g":"","r":"Cashback khusus CC Regular dan CC Installment, Split Payment min.2 Juta"},{"k":"Smartphone","m":"Huawei Pura 80 Ultra 16GB+512GB","srp":20999000,"cb":8000000,"f":12999000,"cc":false,"g":"","r":""},{"k":"Smartphone","m":"Huawei Pura 80 Pro 12GB+512GB","srp":13499000,"cb":5500000,"f":7999000,"cc":false,"g":"","r":""},{"k":"Smartphone","m":"Huawei Pura 80 12GB+256GB","srp":9999000,"cb":1400000,"f":8599000,"cc":false,"g":"","r":""},{"k":"Smartphone","m":"Huawei Nova 16s Pro 12GB+256GB","srp":11999000,"cb":2000000,"f":9999000,"cc":true,"g":"Free Huawei Band 11 + Worry Free Care Package","r":"Cashback khusus CC Regular dan CC Installment, Split Payment min.2 Juta"},{"k":"Smartphone","m":"Huawei Nova 16s 12GB+256GB","srp":9999000,"cb":2000000,"f":7999000,"cc":true,"g":"Free Huawei Band 11 + Worry Free Care Package","r":"Cashback khusus CC Regular dan CC Installment, Split Payment min.2 Juta"},{"k":"Smartphone","m":"Huawei Nova 14 Pro 12GB+512GB","srp":8499000,"cb":2700000,"f":5799000,"cc":false,"g":"","r":""},{"k":"Tablet","m":"Huawei Matepad Pro 12 12GB+512GB","srp":23999000,"cb":1500000,"f":22499000,"cc":false,"g":"Keyboard (Inbox) + M-pencil Pro + 1 year WPS AI membership + Mouse","r":"Khusus 1st sales mendapatkan Router CPE 5G senilai Rp 1,5 Juta"},{"k":"Tablet","m":"Huawei MatePad Pro Max 12GB+512GB","srp":26999000,"cb":null,"f":26999000,"cc":false,"g":"Keyboard (Inbox) + M-pencil Pro + 1 year WPS AI membership + Mouse","r":""},{"k":"Tablet","m":"Huawei MatePad Pro Max 12GB+256GB","srp":19999000,"cb":4000000,"f":15999000,"cc":false,"g":"Cover (Inbox) + M-pencil Pro + 1 year WPS AI membership + mouse","r":""},{"k":"Tablet","m":"Huawei Matepad Air 8GB+256GB Pink","srp":15999000,"cb":2000000,"f":13999000,"cc":false,"g":"Folio Cover + Mouse + 1 year WPS AI membership","r":""},{"k":"Tablet","m":"Huawei Matepad Air 8GB+256GB","srp":13999000,"cb":null,"f":13999000,"cc":false,"g":"M-Pencil Pro + Mouse + 1 year WPS AI membership","r":""},{"k":"Tablet","m":"Huawei Matepad 12X 2026 12GB+256GB","srp":9999000,"cb":700000,"f":9299000,"cc":false,"g":"Keyboard (Inbox) + M-Pencil","r":""},{"k":"Tablet","m":"Huawei MatePad Mini 12GB+256GB","srp":9999000,"cb":500000,"f":9499000,"cc":false,"g":"Free Folio Cover + M-Pencil","r":""},{"k":"Tablet","m":"Huawei Matepad 11.5 2025 8GB+256GB","srp":8999000,"cb":2000000,"f":6999000,"cc":false,"g":"Keyboard (Inbox) + 1-Year WPS AI Subscription + M-Pencil","r":""},{"k":"Tablet","m":"Huawei Matepad 11.5 2025 8GB+128GB","srp":7299000,"cb":500000,"f":6799000,"cc":false,"g":"Keyboard (Inbox) + 1-Year WPS AI Subscription + M-Pencil","r":""},{"k":"Tablet","m":"Huawei Matepad SE 11 2026 8GB + 128GB","srp":4299000,"cb":null,"f":4299000,"cc":false,"g":"Free Huawei Matepad SE 11 2026 Folio Cover (First come first served)","r":""},{"k":"Tablet","m":"Huawei Matepad SE 11 2026 4GB + 128GB","srp":3599000,"cb":null,"f":3599000,"cc":false,"g":"","r":""},{"k":"Watch","m":"Huawei Watch Ultimate 2 Blue","srp":14999000,"cb":500000,"f":14499000,"cc":false,"g":"2 years warranty + 2 Year 2-time accidential damage protection + 3months huawei health","r":""},{"k":"Watch","m":"Huawei Watch Ultimate 2 Black","srp":12999000,"cb":500000,"f":12499000,"cc":false,"g":"2 years warranty + 2 Year 2-time accidential damage protection + 3months huawei health","r":""},{"k":"Watch","m":"Huawei Watch 6 46mm","srp":6999000,"cb":200000,"f":6799000,"cc":false,"g":"Freebuds 7i+Service package+3month health membership","r":""},{"k":"Watch","m":"Huawei Watch 6 Pro 46mm","srp":8999000,"cb":200000,"f":8799000,"cc":false,"g":"Freebuds 7i+Service package+3month health membership","r":""},{"k":"Watch","m":"Huawei GT7 Pro 46mm Black","srp":4999000,"cb":300000,"f":4699000,"cc":false,"g":"Cashback + Freebuds SE 2 + Strap","r":""},{"k":"Watch","m":"Huawei GT7 Pro 46mm Yellow","srp":4999000,"cb":300000,"f":4699000,"cc":false,"g":"Cashback + Freebuds SE 2 + Strap","r":""},{"k":"Watch","m":"Huawei GT7 Pro 46mm Green","srp":4999000,"cb":300000,"f":4699000,"cc":false,"g":"Cashback + Freebuds SE 2 + Strap","r":""},{"k":"Watch","m":"Huawei GT7 46mm Yellow","srp":3999000,"cb":600000,"f":3399000,"cc":false,"g":"Cashback + Freebuds SE 2","r":""},{"k":"Watch","m":"Huawei GT7 46mm Blue","srp":3999000,"cb":700000,"f":3299000,"cc":false,"g":"Cashback + Freebuds SE 2","r":""},{"k":"Watch","m":"Huawei GT7 46mm Black","srp":3999000,"cb":200000,"f":3799000,"cc":false,"g":"Cashback + Freebuds SE 2","r":""},{"k":"Watch","m":"Huawei GT7 41mm White","srp":4399000,"cb":1000000,"f":3399000,"cc":false,"g":"Cashback + Freebuds SE 2","r":""},{"k":"Watch","m":"Huawei GT7 41mm Blue","srp":3999000,"cb":700000,"f":3299000,"cc":false,"g":"Cashback + Freebuds SE 2","r":""},{"k":"Watch","m":"Huawei GT6 Pro 46mm Titanium","srp":6099000,"cb":600000,"f":5499000,"cc":false,"g":"3 Months Free Huawei Health+ Membership","r":""},{"k":"Watch","m":"Huawei GT6 Pro 46mm Honma","srp":5599000,"cb":600000,"f":4999000,"cc":false,"g":"Inbox gift including the Marker+golf ball+golf fork worth 1 Juta","r":""},{"k":"Watch","m":"Huawei GT6 Pro 46mm Brown","srp":4599000,"cb":600000,"f":3999000,"cc":false,"g":"3 Months Free Huawei Health+ Membership","r":""},{"k":"Watch","m":"Huawei GT6 Pro 46mm Black","srp":4099000,"cb":500000,"f":3599000,"cc":false,"g":"3 Months Free Huawei Health+ Membership","r":""},{"k":"Watch","m":"Huawei GT6 41mm White","srp":3099000,"cb":400000,"f":2699000,"cc":false,"g":"3 Months Free Huawei Health+ Membership","r":""},{"k":"Watch","m":"Huawei GT6 41mm Purple","srp":2999000,"cb":400000,"f":2599000,"cc":false,"g":"3 Months Free Huawei Health+ Membership","r":""},{"k":"Watch","m":"Huawei GT6 46mm Black","srp":2999000,"cb":400000,"f":2599000,"cc":false,"g":"3 Months Free Huawei Health+ Membership","r":""},{"k":"Watch","m":"Huawei Watch Fit 5 Pro","srp":3699000,"cb":500000,"f":3199000,"cc":false,"g":"Freebuds SE 3 + Strap + 1-month Huawei Health+ + 1-month Watch Face","r":"Freebuds SE3 & Strap (Selama persediaan masih ada)"},{"k":"Watch","m":"Huawei Watch Fit 5 Silver","srp":2599000,"cb":700000,"f":1899000,"cc":false,"g":"Freebuds SE 3 + Strap + 1-month Huawei Health+ + 1-month Watch Face","r":"Freebuds SE3 & Strap (Selama persediaan masih ada)"},{"k":"Watch","m":"Huawei Watch Fit 5","srp":2399000,"cb":500000,"f":1899000,"cc":false,"g":"Freebuds SE 3 + Strap + 1-month Huawei Health+ + 1-month Watch Face","r":"Freebuds SE3 & Strap (Selama persediaan masih ada)"},{"k":"Watch","m":"Huawei Watch Fit 4 Pro","srp":2999000,"cb":null,"f":2999000,"cc":false,"g":"","r":""},{"k":"Watch","m":"Huawei Watch Fit 4","srp":1799000,"cb":null,"f":1799000,"cc":false,"g":"","r":""},{"k":"Watch","m":"Huawei Watch D3","srp":6999000,"cb":300000,"f":6699000,"cc":false,"g":"2 year warranty + 2 times accidental warranty","r":""},{"k":"Watch","m":"Huawei Watch D2","srp":4999000,"cb":null,"f":4999000,"cc":false,"g":"2 year warranty + 2 times accidental warranty","r":""},{"k":"Watch","m":"HUAWEI Watch GT Runner 2","srp":5499000,"cb":2000000,"f":3499000,"cc":false,"g":"Huawei Health Membership 1 year+1 Extend warranty","r":""},{"k":"Audio","m":"Huawei Freeclip 2S","srp":3499000,"cb":200000,"f":3299000,"cc":false,"g":"1-year lifecycle with one loss per year worry-free + accessories (first come first serve)","r":""},{"k":"Audio","m":"Huawei FreeClip 2","srp":2599000,"cb":200000,"f":2399000,"cc":false,"g":"1-year lifecycle with one loss per year worry-free","r":"Accessories from Huawei Retail (Not in system)"},{"k":"Audio","m":"Huawei Freebuds Pro 5","srp":2999000,"cb":200000,"f":2799000,"cc":false,"g":"","r":""},{"k":"Audio","m":"Huawei Freebuds Neo","srp":1799000,"cb":100000,"f":1699000,"cc":false,"g":"","r":""}]};
-const GATE_HASH = "3bd96628c2501a42a12e8b89b8cac5e275c09a6f1336b21c555eb0cbc3811e8f";
 
 /* ---------- utils ---------- */
 const rp = (n) => n == null ? null : 'Rp' + n.toLocaleString('id-ID');
@@ -430,35 +393,6 @@ $('#themeBtn').addEventListener('click', () => {
   applyTheme(next); localStorage.setItem('hw-theme', next);
 });
 
-/* ---------- gate ---------- */
-async function sha256(str){
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
-}
-const gate = $('#gate');
-function showGate(){
-  gate.classList.remove('hidden');
-  setTimeout(() => $('#pw').focus(), 60);
-}
-function hideGate(){
-  gate.classList.add('hidden');
-}
-async function tryUnlock(){
-  const val = $('#pw').value;
-  if (!val){ $('#gateErr').textContent = 'Masukkan kata sandi.'; return; }
-  const h = await sha256(val);
-  if (h === GATE_HASH){
-    localStorage.setItem('hw-unlocked', GATE_HASH);
-    $('#gateErr').textContent = '';
-    $('#pw').value = '';
-    hideGate();
-  } else {
-    $('#gateErr').textContent = 'Kata sandi salah.';
-    $('#pw').value = '';
-  }
-}
-$('#unlock').addEventListener('click', tryUnlock);
-$('#pw').addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
 /* ---------- tabs ---------- */
 const pill = $('#pill');
 const tabPromo = $('#tab-promo');
@@ -651,8 +585,6 @@ $$('#grid .card').forEach((el, idx) => {
 // pill after layout
 requestAnimationFrame(() => movePill(tabPromo));
 // gate state
-if (localStorage.getItem('hw-unlocked') === GATE_HASH){ hideGate(); }
-else { showGate(); }
 </script>
 </body>
 </html>
