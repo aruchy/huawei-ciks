@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Huawei CIKS</title>
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --surface-2:#f7f7f7; --line:#e5e3df; --line-2:#ebebeb;
+  --text:#1a1a1a; --muted:#5d5b54; --muted-2:#787671; --head:#fafafa;
+  --red:#d81f2a; --red-600:#b3161f;
+  --chip-bg:#ffffff; --chip-line:#e5e3df; --nav-bg:#ffffff;
+  --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.04);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+[data-theme="dark"]{
+  --bg:#161616; --surface:#1e1e1e; --surface-2:#252525; --line:#333333; --line-2:#2c2c2c;
+  --text:#f2f1ee; --muted:#a8a59d; --muted-2:#a09e96; --head:#202020;
+  --red:#ff5a63; --red-600:#ff7b82;
+  --chip-bg:#1e1e1e; --chip-line:#333333; --nav-bg:#161616;
+  --shadow:0 1px 2px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--red);color:#fff}
+html,body{margin:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.5;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  font-size:15px;font-variant-numeric:tabular-nums;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 64px}
+button,input{font-family:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{
+  outline:2px solid var(--red);outline-offset:2px;
+}
+
+/* ---------- Gate ---------- */
+#gate{
+  position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
+  background:var(--bg);padding:24px;transition:opacity .28s var(--ease),transform .28s var(--ease);
+}
+#gate.hidden{opacity:0;transform:scale(.98);pointer-events:none}
+.gate-card{
+  width:100%;max-width:380px;background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;padding:30px 24px;box-shadow:var(--shadow);text-align:center;
+  animation:gateIn .25s var(--ease) both;
+}
+@keyframes gateIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.gate-card h1{font-size:20px;margin:0 0 6px;letter-spacing:-.01em}
+.gate-card p{margin:0 0 20px;color:var(--muted);font-size:13.5px}
+.gate-card input{
+  width:100%;min-height:48px;padding:14px 16px;font-size:16px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface-2);color:var(--text);margin-bottom:12px;outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+.gate-card input:focus{border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 18%,transparent)}
+.gate-card button{
+  width:100%;min-height:48px;padding:14px;font-size:16px;font-weight:600;border:none;border-radius:12px;
+  background:var(--red);color:#fff;cursor:pointer;transition:transform .15s var(--ease),filter .15s;
+}
+.gate-card button:hover{filter:brightness(1.06)}
+.gate-card button:active{transform:scale(.97)}
+.gate-err{color:var(--red);font-size:13px;min-height:18px;margin-top:8px}
+
+/* ---------- Header ---------- */
+header{padding:20px 0 6px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.brand h1{font-size:clamp(40px,9vw,64px);margin:0;letter-spacing:-0.02em;font-weight:700;line-height:1.05;text-transform:uppercase}
+.brand .sub{color:var(--muted);font-size:12.5px;margin-top:4px}
+.actions{display:flex;gap:8px;flex-shrink:0}
+.icon-btn{
+  height:44px;width:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);
+  color:var(--text);font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:transform .15s var(--ease),background .15s,border-color .15s;
+}
+.icon-btn:hover{background:var(--surface-2)}
+.icon-btn:active{transform:scale(.97)}
+.icon-btn svg{transition:transform .3s var(--ease)}
+
+/* ---------- Tabs ---------- */
+.tabs{position:sticky;top:0;z-index:20;padding:10px 0 8px;background:var(--bg);margin-top:8px}
+.tabbar{
+  position:relative;display:flex;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:14px;padding:4px;gap:4px;
+}
+.tabbar .pill{
+  position:absolute;top:4px;left:4px;height:calc(100% - 8px);border-radius:10px;
+  background:var(--surface);box-shadow:var(--shadow);z-index:0;
+  transition:transform .28s var(--ease),width .28s var(--ease);
+}
+.tabbar button{
+  position:relative;z-index:1;flex:1;min-height:44px;padding:11px 8px;border:none;background:none;cursor:pointer;
+  font-size:14px;font-weight:600;color:var(--muted);border-radius:10px;transition:color .2s,transform .12s var(--ease);
+  white-space:nowrap;
+}
+.tabbar button:active{transform:scale(.97)}
+.tabbar button[aria-selected="true"]{color:var(--text)}
+
+/* ---------- Panel switch ---------- */
+.panel{display:none}
+.panel.active{display:block}
+.panel.enter{animation:panelIn .3s var(--ease) both}
+@keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- Controls ---------- */
+.controls{position:sticky;top:66px;z-index:15;background:var(--bg);padding:8px 0 12px;display:flex;flex-direction:column;gap:10px}
+.search{
+  width:100%;min-height:46px;padding:13px 18px 13px 44px;font-size:16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);outline:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23787671' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:16px center;
+  transition:border-color .15s,box-shadow .15s;
+}
+.search:focus{border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 15%,transparent)}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--chip-line);background:var(--chip-bg);
+  color:var(--muted);font-size:13.5px;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;
+  transition:transform .12s var(--ease),background .15s,color .15s,border-color .15s;
+}
+.chip svg{flex:0 0 auto}
+.chip:hover{border-color:var(--muted-2)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.count{font-size:12.5px;color:var(--muted);padding:0 2px}
+
+/* ---------- Cards (phone) ---------- */
+.grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:4px}
+.card{
+  background:var(--surface);border:1px solid var(--line-2);border-radius:var(--radius);padding:16px 16px;
+  box-shadow:var(--shadow);opacity:0;transform:translateY(8px);
+  animation:cardIn .3s var(--ease) forwards;
+}
+@keyframes cardIn{to{opacity:1;transform:none}}
+@media (hover:hover) and (pointer:fine){
+  .card{transition:transform .18s var(--ease),box-shadow .18s var(--ease),border-color .18s var(--ease)}
+  .card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.10);border-color:var(--line)}
+}
+.card .top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card .name{font-weight:600;font-size:15px;line-height:1.35}
+.card .catbadge{font-size:11px;color:var(--muted);background:var(--surface-2);border:1px solid var(--line-2);padding:2px 9px;border-radius:999px;white-space:nowrap}
+.prices{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.final-block{display:flex;flex-direction:column}
+.final-label{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-2);margin-bottom:2px}
+.final{font-size:1.55rem;font-weight:600;color:var(--red);line-height:1.1;letter-spacing:-.01em}
+.final.na{font-size:.9rem;font-weight:500;color:var(--muted-2)}
+.srp-block{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.srp{font-size:13px;color:var(--muted)}
+.srp.strike{text-decoration:line-through;color:var(--muted-2)}
+.cb{font-size:12px;font-weight:600;color:var(--muted);background:var(--surface-2);border:1px solid var(--line-2);padding:2px 9px;border-radius:999px;white-space:nowrap}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.badge{font-size:11.5px;padding:3px 9px;border-radius:7px;font-weight:500;line-height:1.3;background:var(--surface-2);border:1px solid var(--line-2);color:var(--muted)}
+.badge.cc{background:var(--surface-2);color:var(--muted);border:1px solid var(--line-2)}
+.gift{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+.gift b{font-weight:600;color:var(--muted-2)}
+.empty{padding:40px 16px;text-align:center;color:var(--muted)}
+
+/* ---------- Table (PC) ---------- */
+.table-wrap{display:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--head);text-align:left;padding:12px 16px;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-2);position:sticky;top:0;font-weight:600;border-bottom:1px solid var(--line)}
+tbody td{padding:12px 16px;border-top:1px solid var(--line-2);vertical-align:middle}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:var(--surface-2)}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td .final{font-size:1.15rem;font-weight:600}
+td .cb{display:inline-block}
+.muted-td{color:var(--muted)}
+
+/* ---------- Section headers / footnotes ---------- */
+.sec-head{margin:26px 0 10px;font-size:14px;font-weight:600;color:var(--text);letter-spacing:-.01em}
+.note{
+  background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--red);
+  border-radius:10px;padding:12px 16px;font-size:13px;color:var(--muted);margin-top:14px;line-height:1.6;
+}
+.note strong{color:var(--text)}
+
+/* ---------- PO tab ---------- */
+.timeline{display:flex;flex-direction:column;gap:0;margin:6px 0 22px;position:relative}
+.tl-item{display:flex;gap:14px;position:relative;padding:0 0 20px;opacity:0;transform:translateX(-8px);animation:tlIn .32s var(--ease) forwards}
+@keyframes tlIn{to{opacity:1;transform:none}}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{width:14px;height:14px;border-radius:50%;background:var(--red);flex-shrink:0;margin-top:3px;position:relative;z-index:1;box-shadow:0 0 0 3px var(--bg)}
+.tl-line{position:absolute;left:6px;top:16px;bottom:0;width:2px;background:var(--line)}
+.tl-item:last-child .tl-line{display:none}
+.tl-body{flex:1}
+.tl-date{font-weight:600;font-size:15px}
+.tl-desc{font-size:13px;color:var(--muted);margin-top:2px}
+.tl-flag{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:500;padding:3px 10px;border-radius:7px;background:var(--surface-2);border:1px solid var(--line-2);color:var(--muted)}
+
+.detail-card{background:var(--surface);border:1px solid var(--line-2);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+.detail-card h3{margin:0 0 4px;font-size:16px;font-weight:600}
+.detail-card .price{font-size:1.3rem;font-weight:600;color:var(--red);margin:2px 0 12px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px;margin-bottom:12px}
+.kv dt{color:var(--muted);font-weight:600}
+.kv dd{margin:0}
+.paytable{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0 12px;background:var(--surface-2);border-radius:10px;overflow:hidden;border:1px solid var(--line-2)}
+.paytable th,.paytable td{padding:9px 12px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+.paytable th{background:var(--head);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-2);font-weight:600}
+.paytable tr:last-child td{border-bottom:none}
+.paytable .amt{font-weight:600;color:var(--red);white-space:nowrap}
+.gifts{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:0}
+.gifts li{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:9px 0;border-bottom:1px solid var(--line-2)}
+.gifts li:last-child{border-bottom:none}
+.gifts .gval{color:var(--red);font-weight:600;white-space:nowrap}
+.mini-note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6}
+.quota{font-size:12.5px;color:var(--text);background:var(--surface-2);border:1px solid var(--line-2);padding:8px 14px;border-radius:8px;margin:8px 0;display:inline-block}
+
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.6}
+footer strong{color:var(--text)}
+
+/* ---------- Bottom nav floating (HP) ---------- */
+@media (max-width:759px){
+  .wrap{padding-bottom:104px}
+  .filters{
+    position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;
+    transform:translateX(-50%);max-width:calc(100vw - 24px);
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px;
+    box-shadow:0 12px 32px rgba(0,0,0,.20);
+    transition:transform .3s var(--ease),opacity .3s var(--ease);
+  }
+  .filters.nav-hide{transform:translate(-50%,150%);opacity:0;pointer-events:none}
+  .filters.po-off{display:none}
+  .filters .chip{flex-direction:column;gap:3px;min-height:52px;padding:8px 12px 7px;font-size:10.5px;line-height:1.1}
+  .filters .chip svg{width:20px;height:20px}
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width:760px){
+  .controls{flex-direction:row;align-items:center}
+  .search{flex:1;max-width:420px}
+  .filters{flex:0 0 auto}
+}
+@media (min-width:900px){
+  .grid{display:none}
+  .table-wrap{display:block}
+  .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .card,.tl-item{opacity:1 !important;transform:none !important}
+  .chip:active,.tabbar button:active,.gate-card button:active,.icon-btn:active{transform:none !important}
+  .card:hover{transform:none !important;box-shadow:var(--shadow) !important}
+  .icon-btn svg{transition:none !important}
+}
+
+/* ---------- Print ---------- */
+@media print{
+  .tabs,.controls,.actions,#gate,.tl-line{display:none !important}
+  body{background:#fff;font-size:11px}
+  .card,.table-wrap,.detail-card{break-inside:avoid;box-shadow:none;border-color:#ccc}
+  .grid{display:grid !important;grid-template-columns:1fr 1fr}
+  .table-wrap{display:none !important}
+  .final{color:#000 !important}
+  .panel{display:block !important}
+}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="gate-card">
+    <h1>Huawei CIKS</h1>
+    <p>Masukkan kata sandi tim untuk membuka</p>
+    <input id="pw" type="password" autocomplete="off" inputmode="text" placeholder="Kata sandi" aria-label="Kata sandi">
+    <button id="unlock">Buka</button>
+    <div class="gate-err" id="gateErr"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="top">
+      <div class="brand">
+        <h1>Huawei CIKS</h1>
+              </div>
+      <div class="actions">
+        <button class="icon-btn" id="themeBtn" title="Ganti tema terang/gelap" aria-label="Ganti tema"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <div class="tabbar" role="tablist">
+      <div class="pill" id="pill"></div>
+      <button role="tab" id="tab-promo" aria-selected="true" aria-controls="panel-promo">Promo Desember</button>
+      <button role="tab" id="tab-po" aria-selected="false" aria-controls="panel-po">Pre-Order</button>
+    </div>
+  </div>
+
+  <!-- PROMO PANEL -->
+  <section class="panel active" id="panel-promo" role="tabpanel" aria-labelledby="tab-promo">
+    <div class="controls">
+      <input class="search" id="search" type="search" placeholder="Cari model… (mis. Pura, Watch 6, Freebuds)" aria-label="Cari model">
+      <div class="filters" id="filters" role="group" aria-label="Filter kategori">
+        <button class="chip" data-cat="Semua" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span>Semua</span></button>
+        <button class="chip" data-cat="Smartphone" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg><span>Smartphone</span></button>
+        <button class="chip" data-cat="Tablet" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/></svg><span>Tablet</span></button>
+        <button class="chip" data-cat="Watch" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><polyline points="12 10 12 12 13 13"/><path d="m16.13 7.66-.81-4.26a2 2 0 0 0-2-1.4h-2.64a2 2 0 0 0-2 1.4l-.81 4.26"/><path d="m7.88 16.34.81 4.26a2 2 0 0 0 2 1.4h2.64a2 2 0 0 0 2-1.4l.81-4.26"/></svg><span>Watch</span></button>
+        <button class="chip" data-cat="Audio" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M21 14h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2z"/><path d="M3 14v-2a9 9 0 0 1 18 0v2"/></svg><span>Audio</span></button>
+      </div>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Model</th><th>Kategori</th><th style="text-align:right">SRP</th><th style="text-align:right">Cashback</th><th style="text-align:right">Harga Final</th><th>Gift</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PO PANEL -->
+  <section class="panel" id="panel-po" role="tabpanel" aria-labelledby="tab-po">
+    <div class="sec-head">Timeline</div>
+    <div class="timeline" id="timeline"></div>
+
+    <div class="detail-grid">
+      <div class="detail-card">
+        <h3>HUAWEI Watch 6 Series</h3>
+        <div class="price"><span data-cu="6999000">Rp6.999.000</span> — <span data-cu="8999000">Rp8.999.000</span></div>
+        <dl class="kv">
+          <dt>Watch 6 46mm Black</dt><dd>Rp6.999.000</dd>
+          <dt>Watch 6 Pro 46mm Space Edition</dt><dd>Rp8.999.000</dd>
+        </dl>
+        <div class="sec-head" style="margin-top:4px">Cashback</div>
+        <table class="paytable">
+          <thead><tr><th>Program</th><th>Jalur</th><th>Nilai</th></tr></thead>
+          <tbody>
+            <tr><td>Bank Cashback</td><td>Khusus CC Installment</td><td class="amt">Rp300.000</td></tr>
+            <tr><td>GTN Cashback</td><td>All payment (Cash/Debit/VA/QRIS/CC Reg/NBFI)</td><td class="amt">Rp200.000</td></tr>
+          </tbody>
+        </table>
+        <div class="mini-note">Bank+GTN hanya bisa digabung di CC Installment.</div>
+        <div class="sec-head" style="margin-top:12px">Kuota Bank</div>
+        <div class="quota">BCA · Watch 6 30 · Watch 6 Pro 30 &nbsp;|&nbsp; Mandiri · Watch 6 15 · Watch 6 Pro 15</div>
+        <div class="mini-note">Mandiri cicilan 0% 12 bln · BCA cicilan 0% hingga 24 bln · 1 customer 1× · bukan corporate card · cek kuota di system POS.</div>
+        <div class="sec-head" style="margin-top:12px">Gratis (selama persediaan)</div>
+        <ul class="gifts">
+          <li><span>Huawei Freebuds 7i</span><span class="gval">Rp999.000</span></li>
+          <li><span>Health+ 3 bulan</span><span class="gval">Rp166.000</span></li>
+          <li><span>Worry-Free Care Package 1 tahun</span><span class="gval">Gratis</span></li>
+          <li><span>Blibli Care+ 6 bulan <em>(PDF: 6+ Months)</em></span><span class="gval">Gratis</span></li>
+        </ul>
+      </div>
+
+      <div class="detail-card">
+        <h3>HUAWEI Matepad Pro 12"</h3>
+        <div class="price"><span data-cu="23999000">Rp23.999.000</span></div>
+        <div class="mini-note" style="margin-top:-6px;margin-bottom:10px"><strong>Tanpa harga final.</strong> PDF tidak menyatakan harga sesudah cashback; tidak dihitung.</div>
+        <table class="paytable">
+          <thead><tr><th>Program</th><th>Jalur</th><th>Nilai</th></tr></thead>
+          <tbody>
+            <tr><td>Bank Cashback</td><td>Khusus CC Installment</td><td class="amt">Rp1.500.000</td></tr>
+            <tr><td>GTN Cashback</td><td>Khusus CC Installment</td><td class="amt">Rp1.500.000</td></tr>
+          </tbody>
+        </table>
+        <div class="mini-note">Bank 1,5jt + GTN 1,5jt, keduanya khusus CC Installment.</div>
+        <div class="sec-head" style="margin-top:12px">Kuota Bank</div>
+        <div class="quota">BCA 13 · Mandiri 10</div>
+        <div class="mini-note">Mandiri cicilan 0% 12 bln · BCA cicilan 0% hingga 24 bln · 1 customer 1× · bukan corporate card · cek kuota di system POS.</div>
+        <div class="sec-head" style="margin-top:12px">Gratis (selama persediaan)</div>
+        <ul class="gifts">
+          <li><span>Glide Keyboard (SKU khusus gift)</span><span class="gval">Rp5.900.000</span></li>
+          <li><span>M-Pencil Pro <em>(PDF: "NPI MATEPAD AIR 12 – M-PENCIL PRO")</em></span><span class="gval">Rp2.100.000</span></li>
+          <li><span>Bluetooth Mouse (disediakan Huawei)</span><span class="gval">Rp399.000</span></li>
+          <li><span>Router 5G CPE Pro 2 (SKU khusus gift)</span><span class="gval">Rp1.500.000</span></li>
+          <li><span>Worry Free Package 1 tahun</span><span class="gval">Rp5.300.000</span></li>
+          <li><span>Membership WPS AI 1 tahun</span><span class="gval">Rp1.900.000</span></li>
+          <li><span>Blibli Care+ 6 bulan</span><span class="gval">Gratis</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Huawei CIKS</strong> — Data dari brief internal, gerbang tampilan saja.
+  </footer>
+</div>
+
+<script>
+const DATA = {"periode":"1-31 Desember 2026","models":[{"k":"Smartphone","m":"Huawei Mate X7 16GB+512GB","srp":23999000,"cb":3000000,"f":20999000,"cc":true,"g":"","r":"Cashback khusus CC Regular dan CC Installment, Split Payment min.2 Juta"},{"k":"Smartphone","m":"Huawei Pura 90s Pro Max 12GB+512GB","srp":18999000,"cb":3000000,"f":15999000,"cc":true,"g":"1-Year Huawei Care+","r":"Cashback khusus CC Regular dan CC Installment, Split Payment min.2 Juta"},{"k":"Smartphone","m":"Huawei Pura 90s Pro 12GB+512GB","srp":13999000,"cb":2000000,"f":11999000,"cc":true,"g":"1-Year Huawei Care+","r":"Cashback khusus CC Regular dan CC Installment, Split Payment min.2 Juta"},{"k":"Smartphone","m":"Huawei Pura 90s Pro 12GB+256GB","srp":11999000,"cb":2000000,"f":9999000,"cc":true,"g":"","r":"Cashback khusus CC Regular dan CC Installment, Split Payment min.2 Juta"},{"k":"Smartphone","m":"Huawei Pura 80 Ultra 16GB+512GB","srp":20999000,"cb":8000000,"f":12999000,"cc":false,"g":"","r":""},{"k":"Smartphone","m":"Huawei Pura 80 Pro 12GB+512GB","srp":13499000,"cb":5500000,"f":7999000,"cc":false,"g":"","r":""},{"k":"Smartphone","m":"Huawei Pura 80 12GB+256GB","srp":9999000,"cb":1400000,"f":8599000,"cc":false,"g":"","r":""},{"k":"Smartphone","m":"Huawei Nova 16s Pro 12GB+256GB","srp":11999000,"cb":2000000,"f":9999000,"cc":true,"g":"Free Huawei Band 11 + Worry Free Care Package","r":"Cashback khusus CC Regular dan CC Installment, Split Payment min.2 Juta"},{"k":"Smartphone","m":"Huawei Nova 16s 12GB+256GB","srp":9999000,"cb":2000000,"f":7999000,"cc":true,"g":"Free Huawei Band 11 + Worry Free Care Package","r":"Cashback khusus CC Regular dan CC Installment, Split Payment min.2 Juta"},{"k":"Smartphone","m":"Huawei Nova 14 Pro 12GB+512GB","srp":8499000,"cb":2700000,"f":5799000,"cc":false,"g":"","r":""},{"k":"Tablet","m":"Huawei Matepad Pro 12 12GB+512GB","srp":23999000,"cb":1500000,"f":22499000,"cc":false,"g":"Keyboard (Inbox) + M-pencil Pro + 1 year WPS AI membership + Mouse","r":"Khusus 1st sales mendapatkan Router CPE 5G senilai Rp 1,5 Juta"},{"k":"Tablet","m":"Huawei MatePad Pro Max 12GB+512GB","srp":26999000,"cb":null,"f":26999000,"cc":false,"g":"Keyboard (Inbox) + M-pencil Pro + 1 year WPS AI membership + Mouse","r":""},{"k":"Tablet","m":"Huawei MatePad Pro Max 12GB+256GB","srp":19999000,"cb":4000000,"f":15999000,"cc":false,"g":"Cover (Inbox) + M-pencil Pro + 1 year WPS AI membership + mouse","r":""},{"k":"Tablet","m":"Huawei Matepad Air 8GB+256GB Pink","srp":15999000,"cb":2000000,"f":13999000,"cc":false,"g":"Folio Cover + Mouse + 1 year WPS AI membership","r":""},{"k":"Tablet","m":"Huawei Matepad Air 8GB+256GB","srp":13999000,"cb":null,"f":13999000,"cc":false,"g":"M-Pencil Pro + Mouse + 1 year WPS AI membership","r":""},{"k":"Tablet","m":"Huawei Matepad 12X 2026 12GB+256GB","srp":9999000,"cb":700000,"f":9299000,"cc":false,"g":"Keyboard (Inbox) + M-Pencil","r":""},{"k":"Tablet","m":"Huawei MatePad Mini 12GB+256GB","srp":9999000,"cb":500000,"f":9499000,"cc":false,"g":"Free Folio Cover + M-Pencil","r":""},{"k":"Tablet","m":"Huawei Matepad 11.5 2025 8GB+256GB","srp":8999000,"cb":2000000,"f":6999000,"cc":false,"g":"Keyboard (Inbox) + 1-Year WPS AI Subscription + M-Pencil","r":""},{"k":"Tablet","m":"Huawei Matepad 11.5 2025 8GB+128GB","srp":7299000,"cb":500000,"f":6799000,"cc":false,"g":"Keyboard (Inbox) + 1-Year WPS AI Subscription + M-Pencil","r":""},{"k":"Tablet","m":"Huawei Matepad SE 11 2026 8GB + 128GB","srp":4299000,"cb":null,"f":4299000,"cc":false,"g":"Free Huawei Matepad SE 11 2026 Folio Cover (First come first served)","r":""},{"k":"Tablet","m":"Huawei Matepad SE 11 2026 4GB + 128GB","srp":3599000,"cb":null,"f":3599000,"cc":false,"g":"","r":""},{"k":"Watch","m":"Huawei Watch Ultimate 2 Blue","srp":14999000,"cb":500000,"f":14499000,"cc":false,"g":"2 years warranty + 2 Year 2-time accidential damage protection + 3months huawei health","r":""},{"k":"Watch","m":"Huawei Watch Ultimate 2 Black","srp":12999000,"cb":500000,"f":12499000,"cc":false,"g":"2 years warranty + 2 Year 2-time accidential damage protection + 3months huawei health","r":""},{"k":"Watch","m":"Huawei Watch 6 46mm","srp":6999000,"cb":200000,"f":6799000,"cc":false,"g":"Freebuds 7i+Service package+3month health membership","r":""},{"k":"Watch","m":"Huawei Watch 6 Pro 46mm","srp":8999000,"cb":200000,"f":8799000,"cc":false,"g":"Freebuds 7i+Service package+3month health membership","r":""},{"k":"Watch","m":"Huawei GT7 Pro 46mm Black","srp":4999000,"cb":300000,"f":4699000,"cc":false,"g":"Cashback + Freebuds SE 2 + Strap","r":""},{"k":"Watch","m":"Huawei GT7 Pro 46mm Yellow","srp":4999000,"cb":300000,"f":4699000,"cc":false,"g":"Cashback + Freebuds SE 2 + Strap","r":""},{"k":"Watch","m":"Huawei GT7 Pro 46mm Green","srp":4999000,"cb":300000,"f":4699000,"cc":false,"g":"Cashback + Freebuds SE 2 + Strap","r":""},{"k":"Watch","m":"Huawei GT7 46mm Yellow","srp":3999000,"cb":600000,"f":3399000,"cc":false,"g":"Cashback + Freebuds SE 2","r":""},{"k":"Watch","m":"Huawei GT7 46mm Blue","srp":3999000,"cb":700000,"f":3299000,"cc":false,"g":"Cashback + Freebuds SE 2","r":""},{"k":"Watch","m":"Huawei GT7 46mm Black","srp":3999000,"cb":200000,"f":3799000,"cc":false,"g":"Cashback + Freebuds SE 2","r":""},{"k":"Watch","m":"Huawei GT7 41mm White","srp":4399000,"cb":1000000,"f":3399000,"cc":false,"g":"Cashback + Freebuds SE 2","r":""},{"k":"Watch","m":"Huawei GT7 41mm Blue","srp":3999000,"cb":700000,"f":3299000,"cc":false,"g":"Cashback + Freebuds SE 2","r":""},{"k":"Watch","m":"Huawei GT6 Pro 46mm Titanium","srp":6099000,"cb":600000,"f":5499000,"cc":false,"g":"3 Months Free Huawei Health+ Membership","r":""},{"k":"Watch","m":"Huawei GT6 Pro 46mm Honma","srp":5599000,"cb":600000,"f":4999000,"cc":false,"g":"Inbox gift including the Marker+golf ball+golf fork worth 1 Juta","r":""},{"k":"Watch","m":"Huawei GT6 Pro 46mm Brown","srp":4599000,"cb":600000,"f":3999000,"cc":false,"g":"3 Months Free Huawei Health+ Membership","r":""},{"k":"Watch","m":"Huawei GT6 Pro 46mm Black","srp":4099000,"cb":500000,"f":3599000,"cc":false,"g":"3 Months Free Huawei Health+ Membership","r":""},{"k":"Watch","m":"Huawei GT6 41mm White","srp":3099000,"cb":400000,"f":2699000,"cc":false,"g":"3 Months Free Huawei Health+ Membership","r":""},{"k":"Watch","m":"Huawei GT6 41mm Purple","srp":2999000,"cb":400000,"f":2599000,"cc":false,"g":"3 Months Free Huawei Health+ Membership","r":""},{"k":"Watch","m":"Huawei GT6 46mm Black","srp":2999000,"cb":400000,"f":2599000,"cc":false,"g":"3 Months Free Huawei Health+ Membership","r":""},{"k":"Watch","m":"Huawei Watch Fit 5 Pro","srp":3699000,"cb":500000,"f":3199000,"cc":false,"g":"Freebuds SE 3 + Strap + 1-month Huawei Health+ + 1-month Watch Face","r":"Freebuds SE3 & Strap (Selama persediaan masih ada)"},{"k":"Watch","m":"Huawei Watch Fit 5 Silver","srp":2599000,"cb":700000,"f":1899000,"cc":false,"g":"Freebuds SE 3 + Strap + 1-month Huawei Health+ + 1-month Watch Face","r":"Freebuds SE3 & Strap (Selama persediaan masih ada)"},{"k":"Watch","m":"Huawei Watch Fit 5","srp":2399000,"cb":500000,"f":1899000,"cc":false,"g":"Freebuds SE 3 + Strap + 1-month Huawei Health+ + 1-month Watch Face","r":"Freebuds SE3 & Strap (Selama persediaan masih ada)"},{"k":"Watch","m":"Huawei Watch Fit 4 Pro","srp":2999000,"cb":null,"f":2999000,"cc":false,"g":"","r":""},{"k":"Watch","m":"Huawei Watch Fit 4","srp":1799000,"cb":null,"f":1799000,"cc":false,"g":"","r":""},{"k":"Watch","m":"Huawei Watch D3","srp":6999000,"cb":300000,"f":6699000,"cc":false,"g":"2 year warranty + 2 times accidental warranty","r":""},{"k":"Watch","m":"Huawei Watch D2","srp":4999000,"cb":null,"f":4999000,"cc":false,"g":"2 year warranty + 2 times accidental warranty","r":""},{"k":"Watch","m":"HUAWEI Watch GT Runner 2","srp":5499000,"cb":2000000,"f":3499000,"cc":false,"g":"Huawei Health Membership 1 year+1 Extend warranty","r":""},{"k":"Audio","m":"Huawei Freeclip 2S","srp":3499000,"cb":200000,"f":3299000,"cc":false,"g":"1-year lifecycle with one loss per year worry-free + accessories (first come first serve)","r":""},{"k":"Audio","m":"Huawei FreeClip 2","srp":2599000,"cb":200000,"f":2399000,"cc":false,"g":"1-year lifecycle with one loss per year worry-free","r":"Accessories from Huawei Retail (Not in system)"},{"k":"Audio","m":"Huawei Freebuds Pro 5","srp":2999000,"cb":200000,"f":2799000,"cc":false,"g":"","r":""},{"k":"Audio","m":"Huawei Freebuds Neo","srp":1799000,"cb":100000,"f":1699000,"cc":false,"g":"","r":""}]};
+const GATE_HASH = "3bd96628c2501a42a12e8b89b8cac5e275c09a6f1336b21c555eb0cbc3811e8f";
+
+/* ---------- utils ---------- */
+const rp = (n) => n == null ? null : 'Rp' + n.toLocaleString('id-ID');
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- count-up ---------- */
+function countUp(el, target, delay, dur){
+  el.textContent = rp(target);
+  if (reduceMotion) return;
+  const d = dur || 700;
+  const start = performance.now() + (delay || 0);
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  function tick(now){
+    if (now < start){ requestAnimationFrame(tick); return; }
+    const p = Math.min(1, (now - start) / d);
+    if (p < 1){
+      el.textContent = rp(Math.round(target * ease(p)));
+      requestAnimationFrame(tick);
+    } else {
+      el.textContent = rp(target);
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ---------- theme ---------- */
+const root = document.documentElement;
+const ICON_SUN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+const ICON_MOON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+function applyTheme(t){
+  root.setAttribute('data-theme', t);
+  const b = $('#themeBtn'); if (b) b.innerHTML = t === 'dark' ? ICON_MOON : ICON_SUN;
+}
+(function initTheme(){
+  const saved = localStorage.getItem('hw-theme');
+  if (saved) applyTheme(saved);
+  else applyTheme(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+$('#themeBtn').addEventListener('click', () => {
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(next); localStorage.setItem('hw-theme', next);
+});
+
+/* ---------- gate ---------- */
+async function sha256(str){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+const gate = $('#gate');
+function showGate(){
+  gate.classList.remove('hidden');
+  setTimeout(() => $('#pw').focus(), 60);
+}
+function hideGate(){
+  gate.classList.add('hidden');
+}
+async function tryUnlock(){
+  const val = $('#pw').value;
+  if (!val){ $('#gateErr').textContent = 'Masukkan kata sandi.'; return; }
+  const h = await sha256(val);
+  if (h === GATE_HASH){
+    localStorage.setItem('hw-unlocked', GATE_HASH);
+    $('#gateErr').textContent = '';
+    $('#pw').value = '';
+    hideGate();
+  } else {
+    $('#gateErr').textContent = 'Kata sandi salah.';
+    $('#pw').value = '';
+  }
+}
+$('#unlock').addEventListener('click', tryUnlock);
+$('#pw').addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
+/* ---------- tabs ---------- */
+const pill = $('#pill');
+const tabPromo = $('#tab-promo');
+const tabPo = $('#tab-po');
+function movePill(btn){
+  const bar = btn.parentElement.getBoundingClientRect();
+  const r = btn.getBoundingClientRect();
+  pill.style.width = r.width + 'px';
+  pill.style.transform = 'translateX(' + (r.left - bar.left) + 'px)';
+}
+function selectTab(btn){
+  const id = btn.getAttribute('aria-controls');
+  $$('[role="tab"]').forEach(t => t.setAttribute('aria-selected', String(t === btn)));
+  $$('.panel').forEach(p => {
+    const on = p.id === id;
+    p.classList.toggle('active', on);
+    if (on && !reduceMotion){ p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); }
+  });
+  if (btn === tabPo) poCountUp();
+  if (btn === tabPromo) promoCountUp();
+  const flt = $('#filters'); if (flt) flt.classList.toggle('po-off', btn === tabPo);
+  if (window.__navReset) window.__navReset();
+  movePill(btn);
+}
+// drop the enter class after panelIn ends so its fill transform never anchors fixed children (bottom nav)
+document.addEventListener('animationend', e => {
+  if (e.animationName === 'panelIn' && e.target.classList) e.target.classList.remove('enter');
+});
+tabPromo.addEventListener('click', () => selectTab(tabPromo));
+tabPo.addEventListener('click', () => selectTab(tabPo));
+function poCountUp(){
+  $$('#panel-po .price [data-cu]').forEach((sp, i) => {
+    const target = Number(sp.getAttribute('data-cu'));
+    countUp(sp, target, reduceMotion ? 0 : Math.min(i * 80, 160));
+  });
+}
+function promoCountUp(){
+  $$('#grid .card').forEach((el, idx) => {
+    if (el.style.display === 'none') return;
+    const sp = el.querySelector('.final:not(.na)');
+    if (!sp) return;
+    const m = DATA.models.find(x => x.m === el.getAttribute('data-m'));
+    if (m) countUp(sp, m.f, Math.min(idx * 18, 320));
+  });
+}
+window.addEventListener('resize', () => {
+  const active = $('[role="tab"][aria-selected="true"]');
+  if (active) movePill(active);
+});
+
+/* ---------- period ---------- */
+
+/* ---------- promo render ---------- */
+const grid = $('#grid');
+const tbody = $('#tbody');
+let currentCat = 'Semua';
+let currentQ = '';
+
+function cardHTML(m, i){
+  const hasCB = m.cb != null;
+  const finalTxt = m.f == null
+    ? '<span class="final na">Final tidak tercantum di sumber</span>'
+    : '<span class="final">' + rp(m.f) + '</span>';
+  const srpCls = hasCB ? 'srp strike' : 'srp';
+  const cbBadge = hasCB ? '<span class="cb">Cashback ' + rp(m.cb) + '</span>' : '';
+  let badges = '';
+  if (m.cc) badges += '<span class="badge cc">Khusus CC Regular/Installment — split min. 2 Juta</span>';
+  const giftLine = m.g ? '<div class="gift"><b>Gift:</b> ' + m.g + '</div>' : '';
+  const delay = Math.min(i * 18, 320);
+  return '<div class="card" data-k="' + m.k + '" data-m="' + m.m.replace(/"/g,'&quot;') + '" style="animation-delay:' + (reduceMotion ? 0 : delay) + 'ms">' +
+    '<div class="top-row"><span class="name">' + m.m + '</span><span class="catbadge">' + m.k + '</span></div>' +
+    '<div class="prices"><div class="final-block"><span class="final-label">Harga Final</span>' + finalTxt + '</div>' +
+    '<div class="srp-block"><span class="' + srpCls + '">' + rp(m.srp) + '</span>' + cbBadge + '</div></div>' +
+    giftLine +
+    (badges ? '<div class="badges">' + badges + '</div>' : '') +
+    '</div>';
+}
+
+function rowHTML(m){
+  const hasCB = m.cb != null;
+  const finalTxt = m.f == null
+    ? '<span class="final na muted-td">Final tidak tercantum di sumber</span>'
+    : '<span class="final">' + rp(m.f) + '</span>';
+  const srpTxt = hasCB ? '<span class="srp strike">' + rp(m.srp) + '</span>' : rp(m.srp);
+  const cbTxt = hasCB ? '<span class="cb">' + rp(m.cb) + '</span>' : '<span class="muted-td">—</span>';
+  let badges = '';
+  if (m.cc) badges += ' <span class="badge cc">Khusus CC Regular/Installment — split min. 2 Juta</span>';
+  return '<tr data-k="' + m.k + '" data-m="' + m.m.replace(/"/g,'&quot;') + '">' +
+    '<td>' + m.m + badges + '</td>' +
+    '<td class="muted-td">' + m.k + '</td>' +
+    '<td class="num">' + srpTxt + '</td>' +
+    '<td class="num">' + cbTxt + '</td>' +
+    '<td class="num">' + finalTxt + '</td>' +
+    '<td class="muted-td">' + (m.g || '') + '</td>' +
+    '</tr>';
+}
+
+function matches(m){
+  if (currentCat !== 'Semua' && m.k !== currentCat) return false;
+  if (currentQ && !m.m.toLowerCase().includes(currentQ)) return false;
+  return true;
+}
+
+// build once
+function buildAll(){
+  grid.innerHTML = DATA.models.map(cardHTML).join('');
+  tbody.innerHTML = DATA.models.map(rowHTML).join('');
+}
+
+// filter: update DOM in place (toggle display) — no re-render flicker
+function applyFilter(){
+  let visible = 0;
+  $$('#grid .card, #tbody tr').forEach(el => {
+    const k = el.getAttribute('data-k');
+    const mm = el.getAttribute('data-m').toLowerCase();
+    let show = true;
+    if (currentCat !== 'Semua' && k !== currentCat) show = false;
+    if (currentQ && !mm.includes(currentQ)) show = false;
+    el.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  // visible counts both grid+table, so divide by 2 for true count
+  const n = visible / 2;
+  $('#count').textContent = n + ' model';
+  const anyShown = n > 0;
+  let emptyEl = $('#emptymsg');
+  if (!anyShown){
+    if (!emptyEl){ emptyEl = document.createElement('div'); emptyEl.id='emptymsg'; emptyEl.className='empty'; emptyEl.textContent='Tidak ada model yang cocok.'; grid.appendChild(emptyEl); }
+    emptyEl.style.display = '';
+  } else if (emptyEl){ emptyEl.style.display = 'none'; }
+}
+
+$('#search').addEventListener('input', e => { currentQ = e.target.value.trim().toLowerCase(); applyFilter(); });
+
+/* bottom nav: hide on scroll down, show on scroll up (mobile) */
+(function(){
+  const flt = $('#filters'); if (!flt) return;
+  let lastY = window.scrollY || 0;
+  window.__navReset = () => { lastY = window.scrollY || 0; flt.classList.remove('nav-hide'); };
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY || 0;
+    if (Math.abs(y - lastY) < 24) return;
+    if (y > lastY && y > 120) flt.classList.add('nav-hide');
+    else flt.classList.remove('nav-hide');
+    lastY = y;
+  }, { passive: true });
+})();
+$$('#filters .chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    currentCat = chip.getAttribute('data-cat');
+    $$('#filters .chip').forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+    applyFilter();
+    // replay card entrance + count-up on every category switch
+    let vi = 0;
+    $$('#grid .card').forEach(el => {
+      if (el.style.display === 'none') return;
+      el.style.animation = 'none'; void el.offsetWidth;
+      el.style.animation = 'cardIn .3s var(--ease) ' + Math.min(vi * 30, 300) + 'ms forwards';
+      vi++;
+    });
+    promoCountUp();
+  });
+});
+
+/* ---------- PO timeline ---------- */
+const TL = [
+  { d:'Official PO', date:'4 – 9 Des 2026', desc:'Periode pre-order resmi.' },
+  { d:'Early Pickup', date:'9 Des 2026', desc:'Pengambilan awal untuk PO.' },
+  { d:'First Sales', date:'11 Des 2026', desc:'Penjualan reguler dimulai.' },
+];
+$('#timeline').innerHTML = TL.map((t, i) =>
+  '<div class="tl-item" style="animation-delay:' + (reduceMotion?0:i*90) + 'ms">' +
+    '<div class="tl-dot"></div><div class="tl-line"></div>' +
+    '<div class="tl-body"><div class="tl-date">' + t.d + ' · ' + t.date + '</div>' +
+    '<div class="tl-desc">' + t.desc + '</div>' +
+    '</div></div>'
+).join('');
+
+/* ---------- boot ---------- */
+buildAll();
+applyFilter();
+// count-up card final prices on first paint (respect existing stagger)
+$$('#grid .card').forEach((el, idx) => {
+  const sp = el.querySelector('.final:not(.na)');
+  if (!sp) return;
+  const m = DATA.models.find(x => x.m === el.getAttribute('data-m'));
+  const delay = Math.min(idx * 18, 320);
+  countUp(sp, m.f, delay);
+});
+// pill after layout
+requestAnimationFrame(() => movePill(tabPromo));
+// gate state
+if (localStorage.getItem('hw-unlocked') === GATE_HASH){ hideGate(); }
+else { showGate(); }
+</script>
+</body>
+</html>
