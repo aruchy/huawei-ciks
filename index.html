@@ -11,7 +11,7 @@
   --text:#1a1a1a; --muted:#5d5b54; --muted-2:#787671; --head:#fafafa;
   --red:#d81f2a; --red-600:#b3161f;
   --chip-bg:#ffffff; --chip-line:#e5e3df; --nav-bg:#ffffff;
-  --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.04);
+  --radius:8px; --shadow:0 1px 2px rgba(0,0,0,.04);
   --ease:cubic-bezier(.22,.61,.36,1);
 }
 [data-theme="dark"]{
@@ -693,8 +693,9 @@ function renderTerms(el, items){
   el.innerHTML = items.map(t => '<li>' + esc(t) + '</li>').join('');
 }
 const minPrice = p => Math.min.apply(null, Object.values(p.prices).map(v => Number(String(v).replace(/[^\d]/g, ''))));
+const durMonths = d => { const m = String(d).match(/(\d+)\s*(bulan|tahun)/i); return m ? Number(m[1]) * (/tahun/i.test(m[2]) ? 12 : 1) : Infinity; };
 function pkgHTML(p){
-  const prices = Object.keys(p.prices).map(d =>
+  const prices = Object.keys(p.prices).sort((a,b)=>durMonths(a)-durMonths(b)).map(d =>
     '<div class="pkg-price"><span class="dur">' + esc(d) + '</span><span class="amt">' + esc(p.prices[d]) + '</span></div>' +
     (p.promo && p.promo[d] ? '<div class="pkg-cb">' + esc(p.promo[d]) + '</div>' : '')
   ).join('');
