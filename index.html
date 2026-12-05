@@ -217,6 +217,8 @@ footer strong{color:var(--text)}
 .subpanel{display:none}
 .subpanel.active{display:block}
 .subpanel.enter{animation:panelIn .3s var(--ease) both}
+.native-subtabs{margin:6px 0 8px}
+.native-subtabs button{flex:0 1 auto;min-height:40px;padding:8px 16px;font-size:13px}
 
 .vas-note{
   background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--red);
@@ -395,30 +397,51 @@ footer strong{color:var(--text)}
     </div>
 
     <div class="subpanel active" id="subpanel-ins" role="tabpanel" aria-labelledby="stab-ins">
-      <div class="sec-head" id="ins-blibli-title">BlibliCare+ (Cermati Protect)</div>
-      <div class="vas-note" id="ins-blibli-note"></div>
-      <div class="chips" id="ins-blibli-cov"></div>
-      <div class="vtable-wrap"><table class="vtable" id="ins-blibli-table"></table></div>
-      <ul class="vas-terms" id="ins-blibli-terms"></ul>
+      <div class="subtabs native-subtabs" role="tablist">
+        <button role="tab" id="itab-blibli" aria-selected="true" aria-controls="ipanel-blibli">BlibliCare+</button>
+        <button role="tab" id="itab-qoala" aria-selected="false" aria-controls="ipanel-qoala">Qoala Qomplete</button>
+      </div>
 
-      <div class="sec-head" id="ins-qoala-title">Qoala Qomplete</div>
-      <div class="vas-note" id="ins-qoala-note"></div>
-      <div class="chips" id="ins-qoala-cov"></div>
-      <div class="vtable-wrap"><table class="vtable" id="ins-qoala-table"></table></div>
+      <div class="subpanel active" id="ipanel-blibli" role="tabpanel" aria-labelledby="itab-blibli">
+        <div class="sec-head" id="ins-blibli-title">BlibliCare+ (Cermati Protect)</div>
+        <div class="vas-note" id="ins-blibli-note"></div>
+        <div class="chips" id="ins-blibli-cov"></div>
+        <div class="vtable-wrap"><table class="vtable" id="ins-blibli-table"></table></div>
+        <ul class="vas-terms" id="ins-blibli-terms"></ul>
+      </div>
+
+      <div class="subpanel" id="ipanel-qoala" role="tabpanel" aria-labelledby="itab-qoala">
+        <div class="sec-head" id="ins-qoala-title">Qoala Qomplete</div>
+        <div class="vas-note" id="ins-qoala-note"></div>
+        <div class="chips" id="ins-qoala-cov"></div>
+        <div class="vtable-wrap"><table class="vtable" id="ins-qoala-table"></table></div>
+      </div>
     </div>
 
     <div class="subpanel" id="subpanel-prov" role="tabpanel" aria-labelledby="stab-prov">
-      <div class="sec-head" id="prov-tsel-title">Telkomsel Halo Optima</div>
-      <div class="vas-note" id="prov-tsel-note"></div>
-      <div class="pkg-grid" id="prov-tsel-pkgs"></div>
-      <ul class="vas-terms" id="prov-tsel-terms"></ul>
+      <div class="subtabs native-subtabs" role="tablist">
+        <button role="tab" id="ptab-tsel" aria-selected="true" aria-controls="ppanel-tsel">Telkomsel</button>
+        <button role="tab" id="ptab-xl" aria-selected="false" aria-controls="ppanel-xl">XL</button>
+        <button role="tab" id="ptab-indosat" aria-selected="false" aria-controls="ppanel-indosat">Indosat</button>
+      </div>
 
-      <div class="sec-head" id="prov-xl-title">XL Prioritas</div>
-      <div class="pkg-grid" id="prov-xl-pkgs"></div>
+      <div class="subpanel active" id="ppanel-tsel" role="tabpanel" aria-labelledby="ptab-tsel">
+        <div class="sec-head" id="prov-tsel-title">Telkomsel Halo Optima</div>
+        <div class="vas-note" id="prov-tsel-note"></div>
+        <div class="pkg-grid" id="prov-tsel-pkgs"></div>
+        <ul class="vas-terms" id="prov-tsel-terms"></ul>
+      </div>
 
-      <div class="sec-head" id="prov-indosat-title">Indosat IM3 Platinum</div>
-      <div class="vas-note" id="prov-indosat-note"></div>
-      <div class="pkg-grid" id="prov-indosat-pkgs"></div>
+      <div class="subpanel" id="ppanel-xl" role="tabpanel" aria-labelledby="ptab-xl">
+        <div class="sec-head" id="prov-xl-title">XL Prioritas</div>
+        <div class="pkg-grid" id="prov-xl-pkgs"></div>
+      </div>
+
+      <div class="subpanel" id="ppanel-indosat" role="tabpanel" aria-labelledby="ptab-indosat">
+        <div class="sec-head" id="prov-indosat-title">Indosat IM3 Platinum</div>
+        <div class="vas-note" id="prov-indosat-note"></div>
+        <div class="pkg-grid" id="prov-indosat-pkgs"></div>
+      </div>
     </div>
   </section>
 
@@ -655,7 +678,7 @@ $('#timeline').innerHTML = TL.map((t, i) =>
 ).join('');
 
 /* ---------- VAS ---------- */
-const VAS = {"insurance":{"bliblicare":{"columns":["Tier","Harga Produk","Upgrade 12 Bulan (6+6)","Upgrade 24 Bulan (6+18)"],"coverage":["Kerusakan tidak terduga","Terkena atau masuknya cairan","Rusak akibat kebakaran","Rusak akibat ledakan","Rusak akibat kerusuhan/huru-hara","Hilang akibat kebongkaran dan perampokan"],"note":"Khusus produk non-Apple. Gratis s.d. 6 bulan perlindungan lengkap; perlindungan ekstra s.d. 24 bulan mulai Rp149.000.","rows":[["Tier 1","Rp1.000.000 – Rp4.000.000","Rp149.000","Rp199.000"],["Tier 2","Rp4.000.001 – Rp8.000.000","Rp299.000","Rp399.000"],["Tier 3","Rp8.000.001 – Rp16.000.000","Rp499.000","Rp599.000"],["Tier 4","Rp16.000.001 – Rp20.000.000","Rp599.000","Rp699.000"],["Tier 5","Rp20.000.001 – Rp30.000.000","Rp799.000","Rp999.000"],["Tier 6","Rp30.000.001 – Rp40.000.000","Rp999.000","Rp1.299.000"],["Tier 7","Rp40.000.001 – Rp50.000.000","Rp1.299.000","Rp1.499.000"]],"terms":["Ownrisk 5% atau minimal Rp100.000 dari nilai perbaikan/nilai pergantian.","Upgrade 6+6 bulan aktif pada bulan ke-7 s.d. bulan ke-12 dari tanggal pembelian.","Upgrade 6+18 bulan aktif pada bulan ke-7 s.d. bulan ke-24 dari tanggal pembelian."],"title":"BlibliCare+ (Cermati Protect)"},"qoala":{"columns":["Tier","Harga Gadget","12 Bulan","18 Bulan","24 Bulan"],"coverage":["Layar Mati*","Layar Retak","Rusak Karena Cairan","Kamera","Audio","Lainnya"],"note":"Perlindungan menyeluruh untuk gadget baru.","rows":[["Tier 1","Rp800.000 – Rp3.000.000","Rp200.000","Rp250.000","Rp280.000"],["Tier 2","Rp3.000.001 – Rp5.000.000","Rp350.000","Rp435.000","Rp490.000"],["Tier 3","Rp5.000.001 – Rp10.000.000","Rp500.000","Rp625.000","Rp700.000"],["Tier 4","Rp10.000.001 – Rp20.000.000","Rp940.000","Rp1.175.000","Rp1.315.000"],["Tier 5","Rp20.000.001 – Rp25.000.000","Rp1.410.000","Rp1.760.000","Rp1.970.000"],["Tier 6","Rp25.000.001 – Rp35.000.000","Rp1.890.000","Rp2.360.000","Rp2.645.000"],["Tier 7","Rp35.000.001 – Rp50.000.000","Rp2.670.000","Rp3.335.000","Rp3.335.000"],["Tier 8","Rp50.000.001 – Rp65.000.000","Rp3.620.000","Rp4.525.000","Rp5.065.000"]],"title":"Qoala Qomplete"}},"provider":{"telkomsel":{"note":"Bundling smartphone: streaming Netflix dan Spotify tanpa batas. Harga sudah termasuk pajak, termasuk benefit poin Telkomsel di semua paket. Info lengkap: tsel.id/halobundling.","packages":[{"benefits":["Kuota 73 GB/bulan","Kuota Roaming 1 GB","Nelpon 200 menit ke semua operator","Bebas pilih 1 Extra Benefit"],"name":"Halo Optima 100K","prices":{"12 bulan":"Rp1.110.000","24 bulan":"Rp2.109.000","3 bulan":"Rp333.000","6 bulan":"Rp610.500"}},{"benefits":["Kuota 166 GB/bulan","Kuota Roaming 2 GB","Nelpon 300 menit ke semua operator","Termasuk berlangganan Vidio 12 bulan","Bebas pilih 1 Extra Benefit"],"name":"Halo Optima 150K","prices":{"12 bulan":"Rp1.665.000","24 bulan":"Rp3.163.500","3 bulan":"Rp499.500","6 bulan":"Rp915.750"}},{"benefits":["Kuota 227 GB/bulan","Kuota Roaming 3 GB","Nelpon 400 menit ke semua operator","Termasuk berlangganan Vidio & Prime Video 12 bulan","Bebas pilih 1 Extra Benefit"],"name":"Halo Optima 200K","prices":{"12 bulan":"Rp2.220.000","24 bulan":"Rp4.218.000","3 bulan":"Rp666.000","6 bulan":"Rp1.221.000"}},{"benefits":["Kuota 310 GB/bulan","Kuota Roaming 3 GB","Nelpon 500 menit ke semua operator","Termasuk berlangganan Netflix/Spotify & Prime Video 12 bulan","Bebas pilih 2 Extra Benefit"],"name":"Halo Optima 250K","prices":{"12 bulan":"Rp2.775.000","24 bulan":"Rp5.272.500","3 bulan":"Rp832.500","6 bulan":"Rp1.526.250"}}],"terms":["Pilihan Extra Benefit: Disney+, WeTV, iQIYI, Vidio Platinum Mobile, dan beragam aplikasi hiburan lainnya.","Extra Benefit Vidio Platinum Mobile hanya untuk paket Halo Optima 250K ke atas.","Syarat & ketentuan berlaku."],"title":"Telkomsel Halo Optima"},"xl":{"packages":[{"benefits":["Kuota bulanan 25 GB","100 MB Instant Roaming","1 jam telp dan SMS ke semua operator","Unlimited ke XL, AXIS, Smartfren"],"name":"PRIO 60K","prices":{"1 Tahun":"Rp680.000","2 Tahun":"Rp1.300.000"}},{"benefits":["Kuota bulanan 80 GB","500 MB Instant Roaming","3 jam telp dan SMS ke semua operator","Unlimited ke XL, AXIS, Smartfren"],"name":"PRIO 100K","prices":{"1 Tahun":"Rp900.000","2 Tahun":"Rp1.600.000","6 Bulan":"Rp500.000"}},{"benefits":["Kuota bulanan 175 GB","2 GB Instant Roaming","5 jam telp dan SMS ke semua operator","Unlimited ke XL, AXIS, Smartfren"],"name":"PRIO 150K","prices":{"1 Tahun":"Rp1.250.000","2 Tahun":"Rp2.100.000","6 Bulan":"Rp700.000"}},{"benefits":["Kuota unlimited","5 GB Instant Roaming","6 jam telp dan SMS ke semua operator","Unlimited ke XL, AXIS, Smartfren"],"name":"PRIO ULTRA 5G+","prices":{"1 Tahun":"Rp1.100.000","2 Tahun":"Rp1.900.000","6 Bulan":"Rp660.000"}}],"title":"XL Prioritas"},"indosat":{"title":"Indosat IM3 Platinum","note":"Registrasi aman dengan biometrik: scan QR / kunjungi im3.id/regpost, setujui syarat & ketentuan, verifikasi OTP atau ICCID, lalu unggah foto KTP (OCR) dan verifikasi wajah.","packages":[{"name":"Platinum Satu 1TB","benefits":["Kuota utama 1 TB/tahun","Roaming 10 negara"],"prices":{"12 Bulan":"Rp1.000.000"}},{"name":"Platinum 35GB","benefits":["Kuota utama 25 GB/bulan","Kuota 5G 10 GB"],"prices":{"6 Bulan":"Rp480.000","12 Bulan":"Rp760.000","24 Bulan":"Rp1.500.000"},"cashback":{"6 Bulan":"Cashback Rp30rb"}},{"name":"Platinum 90GB","benefits":["Kuota utama 50 GB/bulan","Kuota 5G 20 GB","Kuota eSIM 20 GB","Roaming Singapura & Malaysia"],"prices":{"6 Bulan":"Rp600.000","12 Bulan":"Rp950.000","24 Bulan":"Rp1.875.000"},"cashback":{"6 Bulan":"Cashback Rp75rb","12 Bulan":"Cashback Rp150rb","24 Bulan":"Cashback Rp375rb"}},{"name":"Platinum VIP 175GB","benefits":["Kuota utama 100 GB/bulan","Kuota 5G 50 GB","Kuota eSIM 25 GB","Roaming 20 negara"],"prices":{"3 Bulan":"Rp450.000","6 Bulan":"Rp850.000","12 Bulan":"Rp1.350.000","24 Bulan":"Rp2.600.000"}},{"name":"Platinum VIP 275GB","benefits":["Kuota utama 125 GB/bulan","Kuota 5G 125 GB","Kuota eSIM 25 GB","Roaming 20 negara"],"prices":{"3 Bulan":"Rp550.000","6 Bulan":"Rp1.000.000","12 Bulan":"Rp1.700.000","24 Bulan":"Rp3.100.000"}},{"name":"Platinum VIP 400GB","benefits":["Kuota utama 200 GB/bulan","Kuota 5G 200 GB","Roaming 108 negara"],"prices":{"2 Bulan":"Rp415.000","3 Bulan":"Rp600.000","6 Bulan":"Rp1.130.000","12 Bulan":"Rp1.800.000","24 Bulan":"Rp3.450.000"}},{"name":"Platinum VIP 600GB","benefits":["Kuota utama 300 GB/bulan","Kuota 5G 300 GB","Roaming 108 negara"],"prices":{"2 Bulan":"Rp615.000","3 Bulan":"Rp900.000","6 Bulan":"Rp1.700.000","12 Bulan":"Rp2.700.000","24 Bulan":"Rp5.200.000"}},{"name":"Platinum VIP 1000GB","benefits":["Kuota utama 500 GB/bulan","Kuota 5G 500 GB","Roaming 108 negara"],"prices":{"1 Bulan":"Rp555.000","2 Bulan":"Rp1.025.000","3 Bulan":"Rp1.500.000","6 Bulan":"Rp2.900.000","12 Bulan":"Rp4.500.000","24 Bulan":"Rp8.700.000"}}]}}};
+const VAS = {"insurance":{"bliblicare":{"columns":["Tier","Harga Produk","Upgrade 12 Bulan (6+6)","Upgrade 24 Bulan (6+18)"],"coverage":["Kerusakan tidak terduga","Terkena atau masuknya cairan","Rusak akibat kebakaran","Rusak akibat ledakan","Rusak akibat kerusuhan/huru-hara","Hilang akibat kebongkaran dan perampokan"],"note":"Khusus produk non-Apple. Gratis s.d. 6 bulan perlindungan lengkap; perlindungan ekstra s.d. 24 bulan mulai Rp149.000.","rows":[["Tier 1","Rp1.000.000 – Rp4.000.000","Rp149.000","Rp199.000"],["Tier 2","Rp4.000.001 – Rp8.000.000","Rp299.000","Rp399.000"],["Tier 3","Rp8.000.001 – Rp16.000.000","Rp499.000","Rp599.000"],["Tier 4","Rp16.000.001 – Rp20.000.000","Rp599.000","Rp699.000"],["Tier 5","Rp20.000.001 – Rp30.000.000","Rp799.000","Rp999.000"],["Tier 6","Rp30.000.001 – Rp40.000.000","Rp999.000","Rp1.299.000"],["Tier 7","Rp40.000.001 – Rp50.000.000","Rp1.299.000","Rp1.499.000"]],"terms":["Ownrisk 5% atau minimal Rp100.000 dari nilai perbaikan/nilai pergantian.","Upgrade 6+6 bulan aktif pada bulan ke-7 s.d. bulan ke-12 dari tanggal pembelian.","Upgrade 6+18 bulan aktif pada bulan ke-7 s.d. bulan ke-24 dari tanggal pembelian."],"title":"BlibliCare+ (Cermati Protect)"},"qoala":{"columns":["Tier","Harga Gadget","12 Bulan","18 Bulan","24 Bulan"],"coverage":["Layar Mati*","Layar Retak","Rusak Karena Cairan","Kamera","Audio","Lainnya"],"note":"Perlindungan menyeluruh untuk gadget baru.","rows":[["Tier 1","Rp800.000 – Rp3.000.000","Rp200.000","Rp250.000","Rp280.000"],["Tier 2","Rp3.000.001 – Rp5.000.000","Rp350.000","Rp435.000","Rp490.000"],["Tier 3","Rp5.000.001 – Rp10.000.000","Rp500.000","Rp625.000","Rp700.000"],["Tier 4","Rp10.000.001 – Rp20.000.000","Rp940.000","Rp1.175.000","Rp1.315.000"],["Tier 5","Rp20.000.001 – Rp25.000.000","Rp1.410.000","Rp1.760.000","Rp1.970.000"],["Tier 6","Rp25.000.001 – Rp35.000.000","Rp1.890.000","Rp2.360.000","Rp2.645.000"],["Tier 7","Rp35.000.001 – Rp50.000.000","Rp2.670.000","Rp3.335.000","Rp3.335.000"],["Tier 8","Rp50.000.001 – Rp65.000.000","Rp3.620.000","Rp4.525.000","Rp5.065.000"]],"title":"Qoala Qomplete"}},"provider":{"telkomsel":{"note":"Bundling smartphone: streaming Netflix dan Spotify tanpa batas. Harga sudah termasuk pajak, termasuk benefit poin Telkomsel di semua paket. Info lengkap: tsel.id/halobundling.","packages":[{"benefits":["Kuota 73 GB/bulan","Kuota Roaming 1 GB","Nelpon 200 menit ke semua operator","Bebas pilih 1 Extra Benefit"],"name":"Halo Optima 100K","prices":{"12 bulan":"Rp1.110.000","24 bulan":"Rp2.109.000","3 bulan":"Rp333.000","6 bulan":"Rp610.500"}},{"benefits":["Kuota 166 GB/bulan","Kuota Roaming 2 GB","Nelpon 300 menit ke semua operator","Termasuk berlangganan Vidio 12 bulan","Bebas pilih 1 Extra Benefit"],"name":"Halo Optima 150K","prices":{"12 bulan":"Rp1.665.000","24 bulan":"Rp3.163.500","3 bulan":"Rp499.500","6 bulan":"Rp915.750"}},{"benefits":["Kuota 227 GB/bulan","Kuota Roaming 3 GB","Nelpon 400 menit ke semua operator","Termasuk berlangganan Vidio & Prime Video 12 bulan","Bebas pilih 1 Extra Benefit"],"name":"Halo Optima 200K","prices":{"12 bulan":"Rp2.220.000","24 bulan":"Rp4.218.000","3 bulan":"Rp666.000","6 bulan":"Rp1.221.000"}},{"benefits":["Kuota 310 GB/bulan","Kuota Roaming 3 GB","Nelpon 500 menit ke semua operator","Termasuk berlangganan Netflix/Spotify & Prime Video 12 bulan","Bebas pilih 2 Extra Benefit"],"name":"Halo Optima 250K","prices":{"12 bulan":"Rp2.775.000","24 bulan":"Rp5.272.500","3 bulan":"Rp832.500","6 bulan":"Rp1.526.250"}}],"terms":["Pilihan Extra Benefit: Disney+, WeTV, iQIYI, Vidio Platinum Mobile, dan beragam aplikasi hiburan lainnya.","Extra Benefit Vidio Platinum Mobile hanya untuk paket Halo Optima 250K ke atas.","Syarat & ketentuan berlaku."],"title":"Telkomsel Halo Optima"},"xl":{"packages":[{"benefits":["Kuota bulanan 25 GB","100 MB Instant Roaming","1 jam telp dan SMS ke semua operator","Unlimited ke XL, AXIS, Smartfren"],"name":"PRIO 60K","prices":{"1 Tahun":"Rp680.000","2 Tahun":"Rp1.300.000"}},{"benefits":["Kuota bulanan 80 GB","500 MB Instant Roaming","3 jam telp dan SMS ke semua operator","Unlimited ke XL, AXIS, Smartfren"],"name":"PRIO 100K","prices":{"1 Tahun":"Rp900.000","2 Tahun":"Rp1.600.000","6 Bulan":"Rp500.000"}},{"benefits":["Kuota bulanan 175 GB","2 GB Instant Roaming","5 jam telp dan SMS ke semua operator","Unlimited ke XL, AXIS, Smartfren"],"name":"PRIO 150K","prices":{"1 Tahun":"Rp1.250.000","2 Tahun":"Rp2.100.000","6 Bulan":"Rp700.000"}},{"benefits":["Kuota unlimited","5 GB Instant Roaming","6 jam telp dan SMS ke semua operator","Unlimited ke XL, AXIS, Smartfren"],"name":"PRIO ULTRA 5G+","prices":{"1 Tahun":"Rp1.100.000","2 Tahun":"Rp1.900.000","6 Bulan":"Rp660.000"}}],"title":"XL Prioritas"},"indosat":{"title":"Indosat IM3 Platinum","note":"Promo Bundling 1-31 Dec 2026. Harga kontrak sudah termasuk pajak 11%; harga per 30 hari belum termasuk pajak. Roam Ready Singapura & Malaysia, Rollover, Prioritas Jaringan, 5.000 menit ke IM3 & Tri, pilih 1 aplikasi streaming, Merdeka Cloud & Lounge Bandara (voucher terbatas). OTP SMS & Premium Call untuk VIP 600GB dan 1000GB. Registrasi biometrik via im3.id/regpost.","packages":[{"name":"Platinum Satu 1TB","benefits":["Kuota utama 1 TB/tahun","Roaming 10 negara"],"prices":{"12 Bulan":"Rp1.000.000"}},{"name":"Platinum 35GB","benefits":["Rp80.000 / 30 hari","Kuota utama 25 GB","Kuota 5G 10 GB","Telepon ke operator lain 25 menit","SMS 25"],"prices":{"1 Bulan":"Rp88.800","2 Bulan":"Rp172.000","3 Bulan":"Rp252.000","6 Bulan":"Rp450.000","12 Bulan":"Rp760.000","24 Bulan":"Rp1.500.000"},"promo":{"6 Bulan":"End Year Promo"}},{"name":"Platinum 90GB","benefits":["Rp100.000 / 30 hari","Kuota utama 50 GB","Kuota 5G 20 GB","Kuota online 20 GB","Telepon ke operator lain 50 menit","SMS 50"],"prices":{"1 Bulan":"Rp111.000","2 Bulan":"Rp200.000","3 Bulan":"Rp300.000","6 Bulan":"Rp525.000","12 Bulan":"Rp800.000","24 Bulan":"Rp1.500.000"},"promo":{"2 Bulan":"End Year Promo","3 Bulan":"End Year Promo","6 Bulan":"End Year Promo","12 Bulan":"End Year Promo","24 Bulan":"End Year Promo"}},{"name":"Platinum VIP 175GB","benefits":["Rp150.000 / 30 hari","Kuota utama 100 GB","Kuota 5G 50 GB","Kuota online 25 GB","Kuota roaming 2 GB","Telepon ke operator lain 100 menit","SMS 100","Negara roaming tambahan 18"],"prices":{"1 Bulan":"Rp166.500","2 Bulan":"Rp323.000","3 Bulan":"Rp450.000","6 Bulan":"Rp750.000","12 Bulan":"Rp1.000.000","24 Bulan":"Rp2.000.000"},"promo":{"6 Bulan":"End Year Promo","12 Bulan":"Apple iPhone All Series","24 Bulan":"Apple iPhone All Series"}},{"name":"Platinum VIP 275GB","benefits":["Rp170.000 / 30 hari","Kuota utama 125 GB","Kuota 5G 125 GB","Kuota online 25 GB","Kuota roaming 3 GB","Telepon ke operator lain 100 menit","SMS 100","Negara roaming tambahan 18"],"prices":{"1 Bulan":"Rp188.700","2 Bulan":"Rp365.000","3 Bulan":"Rp550.000","6 Bulan":"Rp1.000.000","12 Bulan":"Rp1.700.000","24 Bulan":"Rp3.100.000"}},{"name":"Platinum VIP 400GB","benefits":["Rp200.000 / 30 hari","Kuota utama 200 GB","Kuota 5G 200 GB","Kuota roaming 3 GB","Telepon ke operator lain 100 menit","SMS 100","Negara roaming tambahan 106"],"prices":{"1 Bulan":"Rp222.000","2 Bulan":"Rp415.000","3 Bulan":"Rp600.000","6 Bulan":"Rp1.130.000","12 Bulan":"Rp1.800.000","24 Bulan":"Rp3.450.000"}},{"name":"Platinum VIP 600GB","benefits":["Rp300.000 / 30 hari","Kuota utama 300 GB","Kuota 5G 300 GB","Kuota roaming 3 GB","Telepon ke operator lain 100 menit","SMS 100","Negara roaming tambahan 106"],"prices":{"1 Bulan":"Rp333.000","2 Bulan":"Rp615.000","3 Bulan":"Rp900.000","6 Bulan":"Rp1.700.000","12 Bulan":"Rp2.700.000","24 Bulan":"Rp5.200.000"}},{"name":"Platinum VIP 1000GB","benefits":["Rp500.000 / 30 hari","Kuota utama 500 GB","Kuota 5G 500 GB","Kuota roaming 5 GB","Telepon ke operator lain 100 menit","SMS 100","Negara roaming tambahan 106"],"prices":{"1 Bulan":"Rp555.000","2 Bulan":"Rp1.025.000","3 Bulan":"Rp1.500.000","6 Bulan":"Rp2.900.000","12 Bulan":"Rp4.500.000","24 Bulan":"Rp8.700.000"}}]}}};
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function renderVasTable(el, spec){
@@ -672,7 +695,7 @@ function renderTerms(el, items){
 function pkgHTML(p){
   const prices = Object.keys(p.prices).map(d =>
     '<div class="pkg-price"><span class="dur">' + esc(d) + '</span><span class="amt">' + esc(p.prices[d]) + '</span></div>' +
-    (p.cashback && p.cashback[d] ? '<div class="pkg-cb">' + esc(p.cashback[d]) + '</div>' : '')
+    (p.promo && p.promo[d] ? '<div class="pkg-cb">' + esc(p.promo[d]) + '</div>' : '')
   ).join('');
   const benefits = p.benefits.map(b => '<li>' + esc(b) + '</li>').join('');
   return '<div class="pkg-card"><div class="pkg-name">' + esc(p.name) + '</div>' +
@@ -706,17 +729,21 @@ function buildVas(){
 }
 buildVas();
 
-/* sub-tabs */
-function selectSub(btn){
-  const id = btn.getAttribute('aria-controls');
-  $$('#panel-vas [role="tab"]').forEach(t => t.setAttribute('aria-selected', String(t === btn)));
-  $$('#panel-vas .subpanel').forEach(p => {
-    const on = p.id === id;
-    p.classList.toggle('active', on);
-    if (on && !reduceMotion){ p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); }
-  });
-}
-$$('#panel-vas .subtabs [role="tab"]').forEach(btn => btn.addEventListener('click', () => selectSub(btn)));
+/* sub-tabs: scope each tablist to its own buttons + panels, so nested tab bars are independent */
+$$('#panel-vas [role="tablist"]').forEach(list => {
+  const btns = $$(':scope > [role="tab"]', list);
+  const panelIds = btns.map(b => b.getAttribute('aria-controls'));
+  const panelEls = panelIds.map(id => document.getElementById(id)).filter(Boolean);
+  btns.forEach(btn => btn.addEventListener('click', () => {
+    const id = btn.getAttribute('aria-controls');
+    btns.forEach(t => t.setAttribute('aria-selected', String(t === btn)));
+    panelEls.forEach(p => {
+      const on = p.id === id;
+      p.classList.toggle('active', on);
+      if (on && !reduceMotion){ p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); }
+    });
+  }));
+});
 
 
 buildAll();
