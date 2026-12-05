@@ -1,4 +1,4 @@
-const CACHE = 'huawei-ciks-v2';
+const CACHE = 'huawei-ciks-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', e => {
